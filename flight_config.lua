@@ -15,9 +15,32 @@
 ---@field release boolean
 
 local DataStorage = require("datastorage")
-local meta = require("_meta")
 local H = require("utils/flight_helpers")
 local _ = require("gettext")
+
+local function load_plugin_meta()
+  -- Avoid require("_meta") collisions via package.loaded["_meta"] across plugins.
+  -- Resolve _meta.lua relative to this file and load it directly.
+  local source = debug.getinfo(1, "S").source
+  local dir = source and source:match("^@(.*/)")
+  if not dir then
+    return {}
+  end
+
+  local chunk = loadfile(dir .. "_meta.lua")
+  if not chunk then
+    return {}
+  end
+
+  local ok, result = pcall(chunk)
+  if not ok or type(result) ~= "table" then
+    return {}
+  end
+
+  return result
+end
+
+local meta = load_plugin_meta()
 
 local FlightConfig = {
   koreader = nil,
