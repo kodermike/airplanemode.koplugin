@@ -1,6 +1,10 @@
 # Changelog
 
-## [v2.0.0] (status: pre-release)
+## [v.2.0.1] 🔥 
+
+- Noticed airplanemode meta data was polluting the global package data, causing other plugins (like hardcoversync) to not be able to correctly interpolate version information
+
+## [v2.0.0]
 
 - Fix for updater unarchive crashing koreader, introduced in 1.9.9
 - Add Brazilian Portuguese UI translation (`locales/pt_BR.po`), loaded per plugin
